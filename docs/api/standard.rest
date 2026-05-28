@@ -1,0 +1,186 @@
+@baseUrl = http://localhost:4040/api
+# @baseUrl = http://192.168.168.147:4040/api
+
+@authToken = {{signin.response.body.data.token}}
+
+
+
+##################################################################################################---> wellcome
+
+GET  {{baseUrl}}
+Content-Type: application/json
+authorization: {{authToken}}
+
+############################################## reports Start ####################################################
+
+###############---> produce-sum-companies
+GET  {{baseUrl}}/standard/report/produce/sum-companies?dateFrom=2023-09-24T00:00:00%2B03:30&dateTo=2023-09-24T20:29:59.999Z&firmKey=2&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+###############---> products-by-one-company
+GET  {{baseUrl}}/standard/report/produce/company-by-products?dateFrom=2022-09-20T20:29:59.999Z&dateTo=2024-09-20T20:29:59.999Z&orderBy=number&firmKey=1
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+
+###
+
+###############---> produce-sum-products
+GET  {{baseUrl}}/standard/report/produce/sum-products?dateFrom=2022-09-20T20:29:59.999Z&dateTo=2024-09-20T20:29:59.999Z&orderBy=number
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+
+###############---> companies-by-one-product
+GET  {{baseUrl}}/standard/report/produce/product-by-companies?dateFrom=2022-09-20T20:29:59.999Z&dateTo=2024-09-20T20:29:59.999Z&orderBy=number&productKey=1
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+
+
+
+###############---> consume-raw-materials
+GET  {{baseUrl}}/standard/report/consume/raw-materials?dateFrom=2022-09-20T20:29:59.999Z&dateTo=2024-09-20T20:29:59.999Z&orderBy=number
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+
+
+###############---> consume-product-by-project
+GET  {{baseUrl}}/standard/report/consume/product-by-projects?dateFrom=2022-09-20T20:29:59.999Z&dateTo=2024-09-20T20:29:59.999Z&projectType=159&projectRenewalCode=9&orderBy=number&ownerCode=24
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+
+
+###############---> consume product one project
+GET  {{baseUrl}}/standard/report/consume/product/project?&projectKey=bb4fddbe-877a-448f-a601-774745153c1a&dateFrom=2022-09-20T20:29:59.999Z&dateTo=2024-09-20T20:29:59.999Z&orderBy=number
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+
+###############---> produce company by projects
+GET  {{baseUrl}}/standard/report/produce/company-by-projects?&firmKey=2&dateFrom=2022-09-20T20:29:59.999Z&dateTo=2024-09-20T20:29:59.999Z&orderBy=date
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+
+###############---> produce company-projects by loads
+GET  {{baseUrl}}/standard/report/produce/company-projects-by-loads?&firmKey=2&projectKey=687921aa-6952-481f-af0c-838ba57d51a0&date=2023-10-04&orderBy=date
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+
+###############---> produce company-projects by loads
+GET  {{baseUrl}}/standard/report/produce/company-projects-by-loads?firmKey=2&date=2024-03-02&projectKey=4c53fa4b-ddae-4550-b8b7-156cd883ab52&orderBy=date
+Content-Type: application/json
+authorization: {{authToken}}
+
+###############---> measure card info
+GET  {{baseUrl}}/standard/info/measure-card?firmName=savana&loadKey=4475
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+###############---> produce-sum-concreting-position
+GET  {{baseUrl}}/standard/report/produce/product-by-concreting-position?dateFrom=2023-09-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z&firmKey=2&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+###############---> produce-sum-concreting-position-details
+GET  {{baseUrl}}/standard/report/produce/product-by-concreting-position-details?dateFrom=2023-09-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z&positionKey=124&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+###############---> produce-sum-project-district
+GET  {{baseUrl}}/standard/report/produce/produce-by-project-district?dateFrom=2023-09-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z&firmKey=2&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+###############---> produce-sum-by-mix-design
+GET  {{baseUrl}}/standard/report/produce/produce-by-mix-design?dateFrom=2023-09-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z&positionKey=2&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+###############---> laboratory-sand-soft-module-avg-by-producer
+GET  {{baseUrl}}/standard/report/laboratory/sand-soft-module-avg-by-producer?ProducerKey=6&dateTo=2024-07-06T23:59:59.999Z&dateFrom=2024-03-20T00:00:00%2B03:30&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+###############---> laboratory-sand-soft-module-producer-details
+GET  {{baseUrl}}/standard/report/laboratory/sand-soft-module-producer-details?ProducerKey=19&dateTo=2024-06-30T23:59:59.999Z&dateFrom=2024-03-20T00:00:00%2B03:30&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+###############---> laboratory-sand-soft-module-avg-by-company
+GET  {{baseUrl}}/standard/report/laboratory/sand-soft-module-avg-by-company?dateFrom=2024-02-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+###############---> laboratory-sand-soft-module-avg-company-details
+GET  {{baseUrl}}/standard/report/laboratory/sand-soft-module-avg-company-details?firmName=savana&dateTo=2024-07-04T23:59:59.999Z&dateFrom=2024-03-20T00:00:00%2B03:30&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+# ###############---> general-Statistical-report
+# GET  {{baseUrl}}/standard/report/general-statistical?dateFrom=2024-02-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z
+# Content-Type: application/json
+# authorization: {{authToken}}
+
+
+###############---> general-Statistical-report-avg-module
+GET  {{baseUrl}}/standard/report/general-statistical/avg-module?dateFrom=2023-02-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+###############---> general-Statistical-report-senaam-data
+GET  {{baseUrl}}/standard/report/general-statistical/senaam-data?dateFrom=2023-02-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z
+Content-Type: application/json
+authorization: {{authToken}}
+
+###############---> general-Statistical-report-sum-companies-data
+GET  {{baseUrl}}/standard/report/general-statistical/sum-companies-data?dateFrom=2024-05-21T00:00:00%2B03:30&dateTo=2024-06-30T23:59:59.999Z
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+###############---> Illegal-loads-report-amount
+GET  {{baseUrl}}/standard/report/Illegal-loads-amount?dateFrom=2024-02-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z&amount=18900&limit=20
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+
+###############---> Illegal-loads-report-distance
+GET  {{baseUrl}}/standard/report/Illegal-loads-distance?dateFrom=2024-02-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z&distance=14900&limit=20
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+###############---> concrete-test-avg-group-by-producer-firm
+GET  {{baseUrl}}/standard/report/concrete-test-avg-group-by-producer-firm?dateFrom=2024-02-24T00:00:00%2B03:30&dateTo=2024-09-24T20:29:59.999Z&firmKey=2&resistance=32&sampleAge=17&betonFirmKey=12&cementProducer=18
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+############################################## reports End ####################################################
+
+
+
+
+
+
+#######################################################################################################

@@ -1,0 +1,49 @@
+
+@baseUrl = http://localhost:4040/api
+# @baseUrl = http://192.168.168.147:4040/api
+
+@authToken = {{signin.response.body.data.token}}
+
+##################################################################################################---> wellcome
+
+GET  {{baseUrl}}
+Content-Type: application/json
+authorization: {{authToken}}
+
+############################################## reports Start ####################################################
+
+###############---> amounts-companies-have-presale
+GET  {{baseUrl}}/customer/report/companies/pre-sale?orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+###############---> amounts-project-have-presale
+GET  {{baseUrl}}/customer/report/projects/pre-sale?firmKey=2&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+
+###############---> amounts-order-reg-have-presale
+GET  {{baseUrl}}/customer/report/order-reg/pre-sale?firmKey=2&projectKey=6c40ac28-8d00-4624-90a9-9308e1356655&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+#############
+
+
+###############---> amounts-loads-have-pre-sale
+GET  {{baseUrl}}/customer/report/loads/pre-sale?firmKey=2&projectKey=6c40ac28-8d00-4624-90a9-9308e1356655&orderRegKey=2&orderBy=amount
+Content-Type: application/json
+authorization: {{authToken}}
+
+#############
+
+
+###############---> supervisor-confirmation
+GET  {{baseUrl}}/customer/report/confirmation/supervisor?firmKey=2&orderRegKey=1123&orderBy=date
+Content-Type: application/json
+authorization: {{authToken}}
+
+#############

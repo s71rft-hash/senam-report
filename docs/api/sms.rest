@@ -1,0 +1,47 @@
+# @baseUrl = http://localhost:4040/api
+# @baseUrl = http://192.168.168.147:4040/api
+
+
+@authToken = {{signin.response.body.data.token}}
+
+##################################################################################################---> wellcome
+
+GET  {{baseUrl}}
+Content-Type: application/json
+authorization: {{authToken}}
+
+############################################## sms Start ####################################################
+
+###############---> user-registration
+POST  {{baseUrl}}/sms/registration
+Content-Type: application/json
+authorization: {{authToken}}
+
+{
+    "mobile":"09164019197",
+    "p1":"اسم و فامیل",
+    "p2":"نام کاربری",
+    "p3":"کلمه عبور"
+}
+
+###############---> customer-invoice
+POST {{baseUrl}}/sms/customer-invoice
+Content-Type: application/json
+authorization: {{authToken}}
+
+{
+    "mobile":"09164019197",
+    "p1":"تاریخ فاکتور",
+    "p2":"اسم پروژه",
+    "p3":"لینک مشاهده"
+}
+
+
+############################################## sms End ####################################################
+
+
+
+
+
+
+#######################################################################################################

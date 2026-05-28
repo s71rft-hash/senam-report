@@ -1,0 +1,24 @@
+
+# @baseUrl = http://localhost:4040/api
+# @baseUrl = http://192.168.168.147:4040/api
+
+@baseUrl = https://trino-report.zimafarda.ir/api
+
+@authToken = {{signin.response.body.data.token}}
+
+##################################################################################################---> wellcome
+
+GET  {{baseUrl}}
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+############################################## laboratory Start ####################################################
+   
+###############---> order-reg-report
+GET  {{baseUrl}}/laboratory/report/order-reg?date=2024-05-25T20:29:59.999Z&firmName=savana
+Content-Type: application/json
+Authorization: {{authToken}}
+
+
+

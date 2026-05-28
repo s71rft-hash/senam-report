@@ -1,0 +1,135 @@
+
+# @baseUrl = http://localhost:4040/api
+# @baseUrl = http://192.168.168.147:4040/api
+
+@authToken = {{signin.response.body.data.token}}
+
+##################################################################################################---> wellcome
+
+GET  {{baseUrl}}
+Content-Type: application/json
+authorization: {{authToken}}
+
+
+############################################## company Start ####################################################
+   
+###############---> Send-Email-To-Customer
+POST  {{baseUrl}}/company/savana/invoice/email
+Content-Type: application/json
+Authorization: {{authToken}}
+
+{
+    "billKey": 332,
+    "email": "s71rft@gmail.com"
+}
+
+
+###############---> Send-invoice-SMS-To-Customer
+POST  {{baseUrl}}/company/savana/invoice/sms
+Content-Type: application/json
+Authorization: {{authToken}}
+
+{
+    "billKey": 125,
+    "mobile": "09164019197"
+}
+
+
+###############---> Send-Pre-Sale-SMS-To-New-Customer
+POST  {{baseUrl}}/company/savana/pre-sale/new-customer/sms
+Content-Type: application/json
+Authorization: {{authToken}}
+
+{
+    "mobile": "09164019197",
+    "p1": "نام مشتری",
+    "p2": "username",
+    "p3": "password"
+}
+
+###############---> Send-Pre-Sale-SMS-To-Old-Customer
+POST  {{baseUrl}}/company/savana/pre-sale/old-customer/sms
+Content-Type: application/json
+Authorization: {{authToken}}
+
+{
+    "mobile": "09164019197",
+    "p1": "نام مشتری"
+}
+
+
+###############---> excel-report-consume-order-registration-raw-materials
+
+GET  {{baseUrl}}/company/savana/excel/report/consume/order-registration/raw-materials?orderBy=orderRegKey&orderType=desc&dateFrom=&dateTo=&orderRegKey=500&customerFullName=سعید
+Content-Type: application/json
+Authorization: {{authToken}}
+
+###############
+
+###############---> excel-report-sales-materials
+
+GET  {{baseUrl}}/company/savana/excel/report/sales/materials?factType=unofficial&factType=official
+Content-Type: application/json
+Authorization: {{authToken}}
+
+###############
+
+###############---> excel-report-entry-materials
+
+GET  {{baseUrl}}/company/savana/excel/report/entry/materials
+Content-Type: application/json
+Authorization: {{authToken}}
+
+###############
+
+###############---> excel-report-truck-mixer
+
+GET  {{baseUrl}}/company/savana/excel/report/truck/mixer?&dateFrom=&dateTo=&customerFullName=&projectName=&driverName=&projectAddress=&mixerPlate=&loadReturnType=&orderBy=date&orderType=desc
+Content-Type: application/json
+Authorization: {{authToken}}
+
+###############
+
+###############---> excel-report-truck-mixer-aggregate
+
+GET  {{baseUrl}}/company/savana/excel/report/truck/mixer/aggregate?dateFrom=&dateTo=&owner=&mixerPlate=&orderBy=date&orderType=desc
+Content-Type: application/json
+Authorization: {{authToken}}
+
+###############
+
+###############---> excel-report-consume-raw-materials-by-order-registration
+
+GET  {{baseUrl}}/company/savana/excel/report/consume/raw-materials/by-order-registration?dateFrom=&dateTo=&projectName=&customerFullName=&orderBy=date&orderType=desc
+Content-Type: application/json
+Authorization: {{authToken}}
+
+###############
+
+
+###############---> excel-receive-payment-customer
+
+GET  {{baseUrl}}/company/savana/excel/report/receive-payment?customerKey=54&dateFilterType=deliver_date&dateFrom=xxx&dateTo=xxx&paymentType=10&paymentAmount=50000000&paymentStatus=20&paymentBank=63
+Content-Type: application/json
+Authorization: {{authToken}}
+
+###############
+
+###############---> excel-report-raw-materials-in-out
+
+GET  {{baseUrl}}/company/savana/excel/report/raw-materials/in-out
+Content-Type: application/json
+Authorization: {{authToken}}
+
+###############
+
+
+###############---> send-Rating-Sms-To-Customer
+POST  {{baseUrl}}/company/savana/rating/sms
+Content-Type: application/json
+Authorization: {{authToken}}
+
+{
+    "mobile": "09164019197",
+    "p1": "تست"
+}
